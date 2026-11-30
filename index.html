@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>韩健康 · UX 设计师</title>
+  <meta name="description" content="韩健康的 UX 作品集。五个项目封面，点开后在当前页全屏翻阅。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=43" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f3557'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' fill='%23ff5a1f' font-family='serif'%3E韩%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <a class="skip" href="#stage">跳到封面</a>
+
+  <div class="sky" id="top">
+    <header class="nav">
+      <div class="nav-side">
+        <button class="pill" type="button" data-open="resume">简历</button>
+        <button class="pill" type="button" data-open="book">作品集</button>
+      </div>
+      <a class="mark" href="#top" aria-label="韩健康"><img src="assets/mark.png" alt="" /></a>
+      <div class="nav-side end">
+        <span class="pill place">北京</span>
+        <a class="pill" href="#contact">联系我</a>
+      </div>
+    </header>
+
+    <section class="intro" aria-labelledby="hello">
+      <h1 id="hello">你好，我是韩健康。</h1>
+      <p>我做 UX，也做 AI Native 的体验。我希望一件复杂的事能被看清、做成，并且留下之后还能核对的判断。</p>
+    </section>
+
+    <div class="stage-run">
+    <div class="stage" id="stage" tabindex="-1" aria-label="项目封面">
+      <button class="print" type="button" data-open="livo" aria-label="Livo · 建立体验模型" data-depth="-180" style="--x: 2%; --y: 6%; --w: 24%; --r: -7deg">
+        <img src="assets/pages/03.jpg" alt="" />
+        <span class="print-folio" aria-hidden="true"></span>
+      </button>
+      <button class="print" type="button" data-open="kuaikan" aria-label="快看漫画 · 拆解决策链" data-depth="40" style="--x: 22%; --y: 38%; --w: 22%; --r: 5deg">
+        <img src="assets/pages/17.jpg" alt="" />
+        <span class="print-folio" aria-hidden="true"></span>
+      </button>
+      <button class="print" type="button" data-open="lieying" aria-label="龙湖猎鹰 · 重构工作方式" data-depth="160" style="--x: 40%; --y: 2%; --w: 25%; --r: -2.5deg">
+        <img src="assets/pages/26.jpg" alt="" />
+        <span class="print-folio" aria-hidden="true"></span>
+      </button>
+      <button class="print" type="button" data-open="xiaohu" aria-label="龙小湖 · 重定义问题" data-depth="-70" style="--x: 60%; --y: 36%; --w: 21%; --r: 7deg">
+        <img src="assets/pages/34.jpg" alt="" />
+        <span class="print-folio" aria-hidden="true"></span>
+      </button>
+      <button class="print" type="button" data-open="jd" aria-label="京东精选 · 做成商业结果" data-depth="90" style="--x: 67%; --y: 7%; --w: 22%; --r: -5deg">
+        <img src="assets/pages/40.jpg" alt="" />
+        <span class="print-folio" aria-hidden="true"></span>
+      </button>
+    </div>
+    </div>
+
+    <section class="talk" id="contact" aria-labelledby="talk-label">
+      <h2 id="talk-label">联系我</h2>
+      <div class="talk-actions">
+        <button class="pill solid" type="button" data-copy="1046056042@qq.com">1046056042@qq.com</button>
+        <button class="pill solid" type="button" data-copy="18612051271">186 1205 1271</button>
+      </div>
+      <p class="copy-toast" id="copy-status" role="status" hidden>复制成功</p>
+    </section>
+  </div>
+
+  <footer class="colophon">
+    <p>韩健康 · UX 设计师 × AI Native</p>
+    <p>快看漫画 · 龙湖 · 京东</p>
+  </footer>
+
+  <div class="viewer" id="viewer" hidden>
+    <div class="viewer-bar">
+      <p class="viewer-name" id="viewer-name"></p>
+      <p class="viewer-count" id="viewer-count" aria-live="polite"></p>
+      <div class="viewer-actions">
+        <a class="pill on-dark" id="viewer-download" href="assets/韩健康_UX设计师_作品集_2026.pdf" download hidden>下载</a>
+        <button class="pill on-dark" type="button" id="viewer-zoom" aria-pressed="false">放大</button>
+        <button class="pill on-dark" type="button" id="viewer-close">关闭</button>
+      </div>
+    </div>
+    <div class="viewer-stage" id="viewer-stage">
+      <button class="edge prev" type="button" id="viewer-prev" aria-label="上一页"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5 9 12l6 6.5" /></svg></span></button>
+      <div class="sheet-wrap" id="sheet-wrap">
+        <img id="sheet" alt="" />
+        <div class="flipper" id="flipper" hidden>
+          <div class="face front" id="flip-front"></div>
+          <div class="face back" id="flip-back"></div>
+        </div>
+        <div class="folio" id="folio" hidden aria-hidden="true"></div>
+      </div>
+      <button class="edge next" type="button" id="viewer-next" aria-label="下一页"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5 15 12 9 18.5" /></svg></span></button>
+    </div>
+    <div class="ticks" id="ticks" role="tablist" aria-label="页码"></div>
+    <p class="viewer-hint">左右方向键或点两侧翻页 · Esc 关闭</p>
+  </div>
+
+  <script src="app.js?v=27"></script>
+</body>
+</html>
